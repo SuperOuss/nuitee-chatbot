@@ -1,12 +1,10 @@
 let API_URL;
-console.log(location.host)
 
 if (location.host === 'localhost:5173') {
   fetch("http://localhost:3000/config", { credentials: 'include' })
   .then((response) => response.json())
   .then((config) => {
     API_URL = config.apiUrl;
-    console.log(API_URL);
   })
   .catch((error) => {
     console.error("Error fetching configuration:", error);

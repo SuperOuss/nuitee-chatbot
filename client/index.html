@@ -12,18 +12,34 @@
 <body>
   <div id="app">
     <header>
-      <img src="./assets/nuitee.png" alt="ask me anything">
+      <img src="./assets/logo.png" alt="Nuitee Logo">
       <h2>Hi! I am <span>Your travel assistant</span>.</h2>
     </header>
-    <div id="content-area"> <!-- Add this wrapper -->
-      <section id="console-container"></section>
-      <section id="chat-container"></section>
-    </div>
     
-    <form>
-      <textarea name="prompt" placeholder="Ask me about your holidays !" cols="1" rows="1"></textarea>
-      <button type="submit"><img src="./assets/send.svg" alt="send"></button>
-    </form>
+    <div id="main-wrapper">
+      <section id="chat-interface">
+        <div id="date-picker-container">
+          <label for="checkin-date">Check-in:</label>
+          <input type="date" id="checkin-date" name="checkin-date" required>
+          <label for="checkout-date">Check-out:</label>
+          <input type="date" id="checkout-date" name="checkout-date" required>
+          <span id="date-status" class="date-status"></span>
+        </div>
+        <div id="content-area">
+          <section id="chat-container"></section>
+        </div>
+        <form>
+          <textarea name="prompt" placeholder="Ask me about your holidays !" cols="1" rows="1"></textarea>
+          <button type="submit"><img src="./assets/send.svg" alt="send"></button>
+        </form>
+      </section>
+
+      <aside id="details-panel">
+        <div class="placeholder-text">
+          <p>Hotel details and images will appear here.</p>
+        </div>
+      </aside>
+    </div>
   </div>
   <script type="module" src="/config.js"></script>
   <script type="module" src="/app.js"></script>
